@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Rosetta Box + WhatsApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@700;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f3fb09;--b:#003ffe;--ink:#141414;--mist:#ebebeb;--wa:#0b5c4d;--wa2:#d9fdd3;--wabg:#efe7dd}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink)}
+body{font-family:"Inter Tight",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:160px 160px}
+.grid.d{background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px)}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.lbl{display:inline-flex;align-items:center;gap:16px;font-size:24px}
+.lbl::before{content:"";width:16px;height:16px;background:currentColor}
+.tag{position:absolute;font-family:"JetBrains Mono";font-size:18px;letter-spacing:.1em;opacity:.55}
+.wipe{position:absolute;inset:0;z-index:50;transform:translateX(-101%)}
+.cursor{position:absolute;width:38px;height:38px;z-index:5}
+
+/* S1 */
+#s1 .mark{position:absolute;left:760px;top:170px;width:400px}
+#s1 h1{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:120px;font-weight:700;letter-spacing:-.05em}
+#s1 h1 span{color:var(--y)}
+#s1 p{position:absolute;left:0;right:0;top:800px;text-align:center;font-size:44px;font-weight:500;color:#cfcfcf;letter-spacing:-.02em}
+
+/* S2 box hero */
+#s2{background:var(--y);color:var(--ink)}
+#s2 .lbl{position:absolute;left:140px;top:110px;color:var(--b)}
+#s2 h2{position:absolute;left:140px;top:170px;font-size:92px;font-weight:600;letter-spacing:-.04em;line-height:1;width:1200px}
+#boxbig{position:absolute;left:520px;top:380px;width:880px}
+.co{position:absolute;font-size:30px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+.co i{display:block;width:14px;height:14px;background:var(--b);flex:none}
+.co small{display:block;font-family:"JetBrains Mono";font-size:17px;font-weight:500;color:#333;letter-spacing:.02em;margin-top:4px}
+
+/* S3 manual */
+#s3{background:#fff;color:var(--ink)}
+#s3 .lbl{position:absolute;left:140px;top:110px;color:var(--b)}
+#s3 h2{position:absolute;left:140px;top:170px;font-size:92px;font-weight:600;letter-spacing:-.04em;line-height:1}
+#doc{position:absolute;left:180px;top:420px;width:300px;height:390px;background:#fff;border:4px solid var(--ink);padding:30px}
+#doc b{display:block;font-family:"JetBrains Mono";font-size:20px;letter-spacing:.06em}
+#doc .t{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:14px 0 22px}
+#doc i{display:block;height:12px;background:var(--mist);margin-bottom:14px}
+#boxmid{position:absolute;left:620px;top:470px;width:520px}
+.pb{position:absolute;left:1240px;width:540px}
+.pb span{font-size:30px;font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between}
+.pb span em{font-style:normal;font-family:"JetBrains Mono";font-size:18px;color:var(--b);font-weight:700}
+.pb div{height:14px;background:var(--mist);margin-top:10px}
+.pb div i{display:block;height:100%;width:0;background:var(--b)}
+
+/* S4 whatsapp + dms */
+#s4{background:var(--mist);color:var(--ink)}
+#s4 .cap{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:36px;font-weight:600;letter-spacing:-.025em}
+#s4 .cap b{background:var(--y);padding:0 8px}
+.phone{position:absolute;left:110px;top:110px;width:500px;height:920px;background:var(--ink);border-radius:56px;padding:18px}
+.screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:var(--wabg)}
+.wah{height:104px;background:var(--wa);display:flex;align-items:center;gap:16px;padding:30px 22px 0}
+.wah .av{width:52px;height:52px;border-radius:50%;background:var(--y);display:grid;place-items:center;overflow:hidden}
+.wah .av img{width:40px}
+.wah b{display:block;font-size:24px;color:#fff}
+.wah small{font-size:17px;color:#bfe6dd}
+.chatv{position:absolute;left:0;right:0;top:104px;bottom:76px;overflow:hidden}
+.chat{position:absolute;left:0;right:0;top:0;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.bb{max-width:80%;padding:12px 16px;border-radius:14px;font-size:23px;line-height:1.3;color:#111;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.bb.u{align-self:flex-end;background:var(--wa2);border-top-right-radius:4px}
+.bb.r{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bb .chip{display:block;margin-top:8px;font-family:"JetBrains Mono";font-size:15px;font-weight:700;color:var(--b);letter-spacing:.02em}
+.typing{overflow:hidden;align-self:flex-start;background:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:6px}
+.typing i{width:10px;height:10px;border-radius:50%;background:#999}
+.wain{position:absolute;left:0;right:0;bottom:0;height:76px;background:#f0f0f0;display:flex;align-items:center;padding:0 18px;gap:12px}
+.wain div{flex:1;height:48px;border-radius:24px;background:#fff}
+.wain i{width:48px;height:48px;border-radius:50%;background:var(--wa)}
+.mid{position:absolute;left:650px;top:400px;width:210px;text-align:center}
+.mid svg{width:210px}
+.mid b{display:block;font-family:"JetBrains Mono";font-size:18px;letter-spacing:.06em;margin-top:8px}
+.mid small{display:block;font-size:18px;color:#444;margin-top:4px}
+svg.links{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.dash{stroke-dasharray:14 12}
+.dms{position:absolute;left:900px;top:110px;width:910px;height:920px;background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.dms .tb{height:56px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-family:"JetBrains Mono";font-size:18px;color:#ccc}
+.dms .tb b{color:var(--y)}
+.tabs{display:flex;border-bottom:3px solid var(--ink)}
+.tabs span{padding:16px 24px;font-size:22px;font-weight:600;border-right:2px solid #ddd}
+.tabs span.on{background:var(--b);color:#fff}
+.pane{position:absolute;left:0;right:0;top:118px;bottom:52px;padding:24px}
+.ag{display:grid;grid-template-columns:150px repeat(5,1fr);gap:8px;font-size:20px}
+.ag .h{font-family:"JetBrains Mono";font-weight:700;font-size:17px;color:#555;text-align:center;padding:6px 0}
+.ag .bay{font-weight:600;padding:22px 0}
+.ag .c{height:70px;border:2px solid #ddd;background:#fff}
+.ag .c.o{background:#d8d8d8;border-color:#d8d8d8}
+.form{position:absolute;right:24px;top:150px;width:470px;background:#fff;border:3px solid var(--ink);padding:24px;box-shadow:12px 12px 0 var(--y)}
+.form h4{font-size:30px;margin-bottom:16px}
+.f{margin-bottom:14px}
+.f small{display:block;font-family:"JetBrains Mono";font-size:15px;color:#666;font-weight:700;letter-spacing:.04em}
+.f div{height:46px;border:2px solid #ccc;margin-top:4px;padding:8px 12px;font-size:22px;white-space:nowrap;overflow:hidden}
+.f div span{display:inline-block;clip-path:inset(0 100% 0 0)}
+.btn{display:inline-block;background:var(--b);color:#fff;font-weight:700;font-size:22px;padding:12px 26px;margin-top:6px}
+.toast{position:absolute;left:24px;right:24px;bottom:66px;background:var(--ink);color:#fff;padding:18px 22px;font-size:24px;font-weight:600;display:flex;gap:14px;align-items:center}
+.toast i{width:16px;height:16px;background:var(--y);flex:none}
+.tdl{display:grid;gap:10px}
+.tdr{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;padding:18px 18px;border:2px solid #ddd;font-size:23px;align-items:center}
+.tdr.h{border:0;font-family:"JetBrains Mono";font-size:16px;font-weight:700;color:#555;padding:4px 18px}
+.dms .sb{position:absolute;left:0;right:0;bottom:0;height:52px;background:var(--mist);border-top:2px solid #ccc;display:flex;align-items:center;padding:0 22px;font-family:"JetBrains Mono";font-size:16px;font-weight:700;color:#333;gap:12px}
+.dms .sb i{width:12px;height:12px;border-radius:50%;background:#e5372b}
+
+/* S5 */
+#s5{background:var(--b)}
+#s5 .lbl{position:absolute;left:140px;top:110px;color:var(--y)}
+#s5 h2{position:absolute;left:140px;top:170px;font-size:92px;font-weight:600;letter-spacing:-.04em;line-height:1;width:1500px}
+.acts{position:absolute;left:140px;top:430px;width:1640px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.act{background:#fff;color:var(--ink);padding:34px;min-height:220px;border-radius:18px;position:relative}
+.act .k{position:absolute;right:28px;top:28px;width:44px;height:44px;background:var(--y);display:grid;place-items:center}
+.act .k svg{width:28px;height:28px}
+.act h3{font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:56px}
+.act p{font-family:"JetBrains Mono";font-size:18px;color:#555;margin-top:12px;font-weight:700;letter-spacing:.04em}
+
+/* S6 */
+#s6{background:#fff;color:var(--ink)}
+#s6 .box{position:absolute;left:250px;top:300px;width:600px}
+#s6 .logo{position:absolute;left:960px;top:250px;width:760px}
+#s6 h2{position:absolute;left:960px;top:590px;font-size:60px;font-weight:600;letter-spacing:-.035em;line-height:1.05;width:860px}
+#s6 .chips{position:absolute;left:960px;top:770px;display:flex;gap:14px;flex-wrap:wrap;width:920px}
+#s6 .chips span{font-family:"JetBrains Mono";font-size:19px;font-weight:700;padding:12px 18px;border:3px solid var(--ink)}
+#s6 .chips span.b{background:var(--b);color:#fff;border-color:var(--b)}
+#s6 .chips span.y{background:var(--y);border-color:var(--y)}
+#s6 .url{position:absolute;left:960px;top:930px;font-family:"JetBrains Mono";font-size:28px;font-weight:700;letter-spacing:.06em}
+#s6 .stripe{position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-linear-gradient(135deg,var(--b) 0 40px,var(--y) 40px 80px)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="box" viewBox="0 0 440 260">
+    <path d="M40 110 L220 30 L400 110 L220 190 Z" fill="#2b2b2b"/>
+    <path d="M40 110 L220 190 L220 245 L40 165 Z" fill="#141414"/>
+    <path d="M400 110 L220 190 L220 245 L400 165 Z" fill="#1f1f1f"/>
+    <g stroke="#3a3a3a" stroke-width="4"><path d="M250 186 L380 128"/><path d="M250 200 L380 142"/><path d="M250 214 L380 156"/></g>
+    <text x="62" y="150" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#f3fb09" transform="rotate(24 62 150)">ROSETTA BOX</text>
+    <circle cx="190" cy="205" r="6" fill="#f3fb09"/><circle cx="170" cy="196" r="6" fill="#003ffe"/>
+    <path d="M150 92 L220 60 L290 92 L220 124 Z" fill="none" stroke="#f3fb09" stroke-width="3"/>
+    <path d="M186 86 L220 71 L254 86" fill="none" stroke="#003ffe" stroke-width="6"/>
+  </symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="#141414" stroke-width="3"/></symbol>
+  <symbol id="cur" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" fill="#141414" stroke="#fff" stroke-width="1.3"/></symbol>
+</svg>
+
+<!-- S1 -->
+<div class="sc" id="s1">
+  <div class="grid"></div>
+  <span class="tag" style="left:60px;top:50px">RDMS · BOX-01</span><span class="tag" style="right:60px;top:50px">ROSETTA BOX + WHATSAPP</span>
+  <img class="mark" id="s1mark" src="../../brand/logo-mark.png" alt="">
+  <h1 id="s1h">Rosetta <span>Box</span></h1>
+  <p id="s1p">El appliance que pone tu DMS en WhatsApp.</p>
+</div>
+
+<!-- S2 -->
+<div class="sc" id="s2">
+  <div class="grid d"></div>
+  <div class="lbl mono" id="s2l">01 · El appliance</div>
+  <h2 id="s2h">Una mini PC que vive en tu agencia.</h2>
+  <svg id="boxbig" viewBox="0 0 440 260"><use href="#box"/></svg>
+  <div class="co" id="c1" style="left:140px;top:470px"><i></i><div>Tipo Raspberry Pi / mini PC<small>CABE EN LA PALMA DE LA MANO</small></div></div>
+  <div class="co" id="c2" style="left:140px;top:640px"><i></i><div>Se conecta a la red del dealer<small>CORRIENTE + CABLE DE RED</small></div></div>
+  <div class="co" id="c3" style="left:1330px;top:470px"><i></i><div>Entra con usuario y contraseña<small>LOS QUE EL DEALER LE ASIGNA</small></div></div>
+  <div class="co" id="c4" style="left:1330px;top:640px"><i></i><div>Sin abrir puertos<small>SOLO SALIDA CIFRADA</small></div></div>
+</div>
+
+<!-- S3 -->
+<div class="sc" id="s3">
+  <div class="grid d"></div>
+  <div class="lbl mono" id="s3l">02 · Aprende tu DMS</div>
+  <h2 id="s3h">Le cargamos el manual de tu DMS.</h2>
+  <div id="doc"><b>MANUAL DE USO</b><div class="t">DMS de la agencia</div><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:60%"></i><i style="width:80%"></i><i style="width:50%"></i></div>
+  <svg id="boxmid" viewBox="0 0 440 260"><use href="#box"/></svg>
+  <div class="pb" style="top:440px"><span>Agenda de servicio<em>PLAYBOOK OK</em></span><div><i id="p1"></i></div></div>
+  <div class="pb" style="top:540px"><span>Pruebas de manejo<em>PLAYBOOK OK</em></span><div><i id="p2"></i></div></div>
+  <div class="pb" style="top:640px"><span>Órdenes de trabajo<em>PLAYBOOK OK</em></span><div><i id="p3"></i></div></div>
+  <div class="pb" style="top:740px"><span>Reservas y estatus<em>PLAYBOOK OK</em></span><div><i id="p4"></i></div></div>
+</div>
+
+<!-- S4 -->
+<div class="sc" id="s4">
+  <div class="cap" id="s4c">El cliente escribe por WhatsApp. <b>El Rosetta Box lo hace en el DMS.</b></div>
+  <div class="phone" id="phone"><div class="screen">
+    <div class="wah"><div class="av"><img src="../../brand/logo-mark.png" alt=""></div><div><b>Servicio · Motores Regios</b><small>en línea</small></div></div>
+    <div class="chatv"><div class="chat" id="chat">
+      <div class="bb u" id="m1">Hola, quiero agendar servicio para mi pickup mañana.</div>
+      <div class="typing" id="t1"><i></i><i></i><i></i></div>
+      <div class="bb r" id="m2">Claro. Mañana tengo 8:30 u 11:00. ¿Cuál prefieres?<span class="chip">consultó la agenda del DMS</span></div>
+      <div class="bb u" id="m3">8:30, por favor.</div>
+      <div class="bb r" id="m4">Listo: mañana 8:30, folio CT-55821. Te aparté el kit de filtros.<span class="chip">cita capturada en el DMS</span></div>
+      <div class="bb u" id="m5">¿Y puedo probar la SUV híbrida el sábado?</div>
+      <div class="bb r" id="m6">Sí: sábado 10:00 con Ana, folio PM-1043.<span class="chip">prueba de manejo registrada</span></div>
+      <div class="bb u" id="m7">¿Cómo va mi otro auto en el taller?</div>
+      <div class="bb r" id="m8">Está en lavado. Queda listo hoy a las 17:00.<span class="chip">leyó la orden OR-88213</span></div>
+    </div></div>
+    <div class="wain"><div></div><i></i></div>
+  </div></div>
+  <svg class="links" id="links"><g stroke="#003ffe" stroke-width="5" fill="none"><path class="dash" id="l1" d="M610 520 L660 520"/><path class="dash" id="l2" d="M860 520 L900 520"/></g></svg>
+  <div class="mid" id="mid"><svg viewBox="0 0 440 260"><use href="#box"/></svg><b>ROSETTA BOX</b><small>MCP + computer use</small></div>
+  <div class="dms" id="dms">
+    <div class="tb"><span>DMS de la agencia · usuario: rosetta.agente</span><b>EN LÍNEA</b></div>
+    <div class="tabs"><span class="on" id="tab1">Agenda de servicio</span><span id="tab2">Pruebas de manejo</span><span id="tab3">Órdenes</span></div>
+    <div class="pane" id="pane1">
+      <div class="ag">
+        <span></span><span class="h">08:30</span><span class="h">09:30</span><span class="h">10:30</span><span class="h">11:00</span><span class="h">12:00</span>
+        <span class="bay">Bahía 1</span><i class="c o"></i><i class="c o"></i><i class="c"></i><i class="c o"></i><i class="c"></i>
+        <span class="bay">Bahía 2</span><i class="c" id="slot"></i><i class="c o"></i><i class="c o"></i><i class="c"></i><i class="c o"></i>
+        <span class="bay">Bahía 3</span><i class="c o"></i><i class="c"></i><i class="c o"></i><i class="c o"></i><i class="c"></i>
+      </div>
+      <div class="form" id="form"><h4>Nueva cita</h4>
+        <div class="f"><small>CLIENTE</small><div><span id="f1">Juan Pérez</span></div></div>
+        <div class="f"><small>VIN</small><div><span id="f2">3FTTW8E3XRRA04821</span></div></div>
+        <div class="f"><small>SERVICIO</small><div><span id="f3">Mantenimiento 20,000 km</span></div></div>
+        <div class="f"><small>FECHA Y HORA</small><div><span id="f4">Mañana · 08:30 · Bahía 2</span></div></div>
+        <span class="btn" id="save">Guardar</span>
+      </div>
+      <div class="toast" id="toast1"><i></i>Cita CT-55821 guardada en el DMS</div>
+    </div>
+    <div class="pane" id="pane2" style="opacity:0">
+      <div class="tdl">
+        <div class="tdr h"><span>UNIDAD</span><span>DÍA</span><span>HORA</span><span>ASESOR</span></div>
+        <div class="tdr"><span>Sedán compacto</span><span>Sábado</span><span>09:00</span><span>Luis</span></div>
+        <div class="tdr" id="row"><span>SUV híbrida</span><span>Sábado</span><span>10:00</span><span>Ana</span></div>
+        <div class="tdr"><span>Pickup doble cabina</span><span>Sábado</span><span>11:30</span><span>Luis</span></div>
+      </div>
+      <div class="toast" id="toast2"><i></i>Prueba de manejo PM-1043 registrada</div>
+    </div>
+    <div class="pane" id="pane3" style="opacity:0">
+      <div class="tdl">
+        <div class="tdr h"><span>ORDEN</span><span>VEHÍCULO</span><span>ETAPA</span><span>ENTREGA</span></div>
+        <div class="tdr" id="row3"><span>OR-88213</span><span>Sedán 2022</span><span>Lavado</span><span>Hoy 17:00</span></div>
+        <div class="tdr"><span>OR-88214</span><span>SUV 2024</span><span>Diagnóstico</span><span>Mañana</span></div>
+      </div>
+    </div>
+    <svg class="cursor" id="cur" viewBox="0 0 24 24"><use href="#cur"/></svg>
+    <div class="sb"><i></i>OPERADO POR ROSETTA BOX · COMPUTER USE · SESIÓN GRABADA</div>
+  </div>
+</div>
+
+<!-- S5 -->
+<div class="sc" id="s5">
+  <div class="grid"></div>
+  <div class="lbl mono" id="s5l">03 · Todo desde WhatsApp</div>
+  <h2 id="s5h">Lo que el cliente pide, el Box lo hace en el DMS.</h2>
+  <div class="acts">
+    <div class="act" id="a1"><span class="k"><svg><use href="#ck"/></svg></span><h3>Agenda citas de servicio</h3><p>LEE Y ESCRIBE</p></div>
+    <div class="act" id="a2"><span class="k"><svg><use href="#ck"/></svg></span><h3>Registra pruebas de manejo</h3><p>LEE Y ESCRIBE</p></div>
+    <div class="act" id="a3"><span class="k"><svg><use href="#ck"/></svg></span><h3>Abre órdenes de trabajo</h3><p>ESCRIBE</p></div>
+    <div class="act" id="a4"><span class="k"><svg><use href="#ck"/></svg></span><h3>Da el estatus del auto</h3><p>LEE</p></div>
+    <div class="act" id="a5"><span class="k"><svg><use href="#ck"/></svg></span><h3>Aparta unidades y partes</h3><p>ESCRIBE</p></div>
+    <div class="act" id="a6"><span class="k"><svg><use href="#ck"/></svg></span><h3>Registra prospectos</h3><p>ESCRIBE</p></div>
+  </div>
+</div>
+
+<!-- S6 -->
+<div class="sc" id="s6">
+  <div class="grid d"></div>
+  <svg class="box" id="s6box" viewBox="0 0 440 260"><use href="#box"/></svg>
+  <img class="logo" id="s6logo" src="../../brand/logo-full.png" alt="">
+  <h2 id="s6h">Conéctalo al DMS. Háblale por WhatsApp. Listo.</h2>
+  <div class="chips" id="s6chips"><span class="b">INSTALACIÓN EN MINUTOS</span><span class="y">SIN ABRIR PUERTOS</span><span>LEE Y ESCRIBE EN EL DMS</span></div>
+  <div class="url" id="s6u">ROSETTADMS.MENTEIA.COM</div>
+  <div class="stripe"></div>
+</div>
+
+<div class="wipe" id="w1" style="background:var(--y)"></div>
+<div class="wipe" id="w2" style="background:var(--b)"></div>
+<div class="wipe" id="w3" style="background:var(--ink)"></div>
+<div class="wipe" id="w4" style="background:var(--b)"></div>
+<div class="wipe" id="w5" style="background:var(--y)"></div>
+
+<script>
+// Same timeline engine as media/intro/intro.html: Web Animations, paused, driven frame by frame via setT(t).
+const E="cubic-bezier(.16,1,.3,1)", EI="cubic-bezier(.7,0,.3,1)";
+function A(sel,frames,start,dur,easing=E,fill="both",iter=1){
+  const els=typeof sel==="string"?document.querySelectorAll(sel):[sel];
+  els.forEach(el=>el.animate(frames,{delay:start*1000,duration:Math.max(dur,.001)*1000,easing,fill,iterations:iter}));
+}
+const up=(sel,t,d=.6,dist=50)=>A(sel,[{opacity:0,transform:`translateY(${dist}px)`},{opacity:1,transform:"none"}],t,d);
+const show=(sel,a,b)=>{ A(sel,[{opacity:0},{opacity:1}],a,.001,"linear"); if(b!=null) A(sel,[{opacity:1},{opacity:0}],b,.001,"linear","forwards"); };
+const wipe=(sel,t)=>{ A(sel,[{transform:"translateX(-101%)"},{transform:"translateX(0)"}],t-.4,.4,EI); A(sel,[{transform:"translateX(0)"},{transform:"translateX(101%)"}],t,.4,EI,"forwards"); };
+const pop=(sel,t)=>A(sel,[{opacity:0,transform:"translateY(16px) scale(.96)"},{opacity:1,transform:"none"}],t,.35);
+// only the first move of an element fills backwards; later ones must not override earlier positions
+const move=(sel,pts,t,d,first=false)=>A(sel,pts.map(([x,y])=>({left:x+"px",top:y+"px"})),t,d,"ease-in-out",first?"both":"forwards");
+
+const S=[["#s1",0,3.5],["#s2",3.5,9],["#s3",9,13],["#s4",13,27.5],["#s5",27.5,32],["#s6",32,null]];
+S.forEach(([s,a,b])=>show(s,a,b));
+["#w1","#w2","#w3","#w4","#w5"].forEach((w,i)=>wipe(w,S[i+1][1]));
+
+// S1
+A("#s1mark",[{clipPath:"inset(0 100% 0 0)",transform:"scale(1.1)"},{clipPath:"inset(0 0 0 0)",transform:"none"}],.3,1);
+up("#s1h",1.1,.7); up("#s1p",1.7,.7,30);
+
+// S2
+up("#s2l",3.7,.5,20); up("#s2h",3.85,.7);
+A("#boxbig",[{opacity:0,transform:"translateY(-260px)"},{opacity:1,transform:"none"}],4.3,.9,"cubic-bezier(.34,1.56,.64,1)");
+["#c1","#c3","#c2","#c4"].forEach((c,i)=>up(c,5.3+i*.55,.5,24));
+
+// S3
+up("#s3l",9.2,.5,20); up("#s3h",9.35,.7);
+A("#doc",[{opacity:0,transform:"translateX(-60px)"},{opacity:1,transform:"none"}],9.6,.5);
+A("#doc",[{transform:"none",opacity:1},{transform:"translate(520px,60px) scale(.25) rotate(8deg)",opacity:0}],10.1,1,EI,"forwards");
+A("#boxmid",[{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],11.0,.4);
+["#p1","#p2","#p3","#p4"].forEach((p,i)=>A(p,[{width:"0%"},{width:"100%"}],11.1+i*.35,.7));
+
+// S4 whatsapp ↔ box ↔ dms
+up("#s4c",13.2,.6,20);
+A("#phone",[{opacity:0,transform:"translateX(-80px)"},{opacity:1,transform:"none"}],13.3,.7);
+A("#mid",[{opacity:0,transform:"scale(.8)"},{opacity:1,transform:"none"}],13.5,.6);
+A("#dms",[{opacity:0,transform:"translateX(80px)"},{opacity:1,transform:"none"}],13.6,.7);
+A("#links",[{opacity:0},{opacity:1}],13.9,.4);
+A(".dash",[{strokeDashoffset:0},{strokeDashoffset:-52}],13.9,.5,"linear","both",40);
+// chat
+pop("#m1",14.4);
+A("#t1",[{opacity:0,height:"0px",paddingTop:"0px",paddingBottom:"0px"},{opacity:1,height:"38px",paddingTop:"14px",paddingBottom:"14px"}],14.9,.2);
+A("#t1",[{opacity:1,height:"38px",paddingTop:"14px",paddingBottom:"14px"},{opacity:0,height:"0px",paddingTop:"0px",paddingBottom:"0px"}],16.4,.15,"linear","forwards");
+move("#cur",[[760,700],[230,190]],15.0,.9,true); A("#slot",[{background:"#fff"},{background:"#003ffe"}],15.95,.15,"linear");
+pop("#m2",16.6); pop("#m3",17.7);
+A("#form",[{opacity:0,transform:"translateY(30px)"},{opacity:1,transform:"none"}],18.1,.4);
+["#f1","#f2","#f3","#f4"].forEach((f,i)=>A(f,[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],18.4+i*.3,.35,"linear"));
+move("#cur",[[230,190],[530,640]],18.9,.8);
+A("#save",[{transform:"scale(1)"},{transform:"scale(.92)"},{transform:"scale(1)"}],19.8,.25,"linear");
+pop("#toast1",20.0);
+pop("#m4",20.4);
+A("#chat",[{transform:"translateY(0)"},{transform:"translateY(-300px)"}],21.2,.5,EI);
+pop("#m5",21.6);
+A("#tab1",[{background:"#003ffe",color:"#fff"},{background:"#fff",color:"#141414"}],22.1,.15,"linear"); A("#tab2",[{background:"#fff",color:"#141414"},{background:"#003ffe",color:"#fff"}],22.1,.15,"linear");
+A("#pane1",[{opacity:1},{opacity:0}],22.1,.2,"linear","forwards"); A("#pane2",[{opacity:0},{opacity:1}],22.15,.2,"linear","both");
+move("#cur",[[530,640],[330,260]],22.3,.6); A("#row",[{background:"#fff"},{background:"#f3fb09"}],22.95,.15,"linear");
+pop("#toast2",23.2); pop("#m6",23.6);
+A("#chat",[{transform:"translateY(-300px)"},{transform:"translateY(-500px)"}],24.5,.5,EI,"forwards");
+pop("#m7",24.8);
+A("#tab2",[{background:"#003ffe",color:"#fff"},{background:"#fff",color:"#141414"}],25.2,.15,"linear","forwards"); A("#tab3",[{background:"#fff",color:"#141414"},{background:"#003ffe",color:"#fff"}],25.2,.15,"linear");
+A("#pane2",[{opacity:1},{opacity:0}],25.2,.2,"linear","forwards"); A("#pane3",[{opacity:0},{opacity:1}],25.25,.2,"linear");
+move("#cur",[[330,260],[420,200]],25.3,.4); A("#row3",[{background:"#fff"},{background:"#f3fb09"}],25.75,.15,"linear");
+pop("#m8",26.1);
+
+// S5
+up("#s5l",27.7,.5,20); up("#s5h",27.85,.7);
+["#a1","#a2","#a3","#a4","#a5","#a6"].forEach((a,i)=>A(a,[{opacity:0,transform:"translateY(60px)"},{opacity:1,transform:"none"}],28.4+i*.18,.5));
+
+// S6
+A("#s6box",[{opacity:0,transform:"translateY(-160px)"},{opacity:1,transform:"none"}],32.1,.8,"cubic-bezier(.34,1.56,.64,1)");
+A("#s6logo",[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],32.4,.9);
+up("#s6h",33.0,.6); up("#s6chips",33.4,.5); up("#s6u",33.8,.5,20);
+
+document.getAnimations().forEach(a=>a.pause());
+window.setT=t=>document.getAnimations().forEach(a=>a.currentTime=t*1000);
+window.DURATION=35.5;
+setT(0);
+</script>
+</body>
+</html>
