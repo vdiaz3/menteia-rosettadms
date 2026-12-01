@@ -1,6 +1,6 @@
 # RosettaDMS
 
-La piedra Rosetta de los DMS automotrices: conecta a una marca con todos sus dealers sin importar el DMS que usen, sin APIs, sin modificar software legado y sin costo para el dealer.
+La piedra Rosetta de los DMS automotrices: conecta a una marca con todos sus dealers sin importar el DMS que usen, sin APIs, sin modificar software legado y sin costo para el dealer. Un agente con computer use lee y escribe en el DMS (citas, pruebas de manejo, órdenes y reservas) desde un Rosetta Box en el dealer o desde Rosetta Cloud, y lo expone por MCP y API a agentes de WhatsApp, telefonía, soporte y ventas.
 
 - **Sitio:** https://rosettadms.menteia.com (droplet `rosettadms-web-5`, IP reservada 45.55.123.185, nyc3)
 - **Visión y arquitectura:** [docs/arquitectura.md](docs/arquitectura.md)

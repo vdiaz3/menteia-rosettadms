@@ -451,6 +451,39 @@ footer a:hover{color:var(--y)}
 #intro .skip{position:absolute;right:20px;bottom:22px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 .84rem "Inter Tight";cursor:pointer;z-index:2}
 #intro .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--b);width:0;z-index:2}
 body.intro-open{overflow:hidden}
+/* rosetta box / cloud */
+.dep{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:940px){.dep{grid-template-columns:1fr}}
+.dcard{border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.dcard h3{font-size:2rem}
+.dcard p{font-size:1rem}
+.dcard ul{list-style:none;display:grid;gap:8px;margin-top:4px}
+.dcard li{padding-left:20px;position:relative;font-size:.94rem}
+.dcard li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;background:currentColor}
+.dcard svg.art{width:100%;max-width:420px;height:auto;margin:6px 0}
+.dc-y{background:var(--y)}.dc-b{background:var(--b);color:#fff}.dc-b p{color:rgba(255,255,255,.86)}
+.dcard .tagx{position:absolute;right:22px;top:20px;font-family:"JetBrains Mono";font-size:.68rem;font-weight:700;letter-spacing:.08em}
+.subh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:64px 0 18px}
+.subh h3{font-size:clamp(1.6rem,3vw,2.3rem);max-width:760px}
+.subh p{color:var(--muted);max-width:520px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink)}
+@media(max-width:900px){.acts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.acts{grid-template-columns:1fr}}
+.act{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.act h4{font-size:1.12rem;margin:10px 0 6px}
+.act p{font-size:.88rem;color:var(--muted)}
+.rw{display:flex;gap:6px}
+.rw span{font-family:"JetBrains Mono";font-size:.64rem;font-weight:700;padding:2px 7px;letter-spacing:.06em}
+.rw .r{background:var(--mist)}.rw .w{background:var(--b);color:#fff}
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:980px){.agents{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.agents{grid-template-columns:1fr}}
+.ag{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px}
+.ag .ic{width:42px;height:42px;background:var(--y);color:var(--ink);display:grid;place-items:center;margin-bottom:14px}
+.ag h4{font-size:1.1rem;margin-bottom:6px}
+.ag p{font-size:.88rem;color:#c4c4c4}
+.mcpbar{margin-top:12px;background:var(--b);color:#fff;border-radius:var(--r);padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.mcpbar b{font-family:"JetBrains Mono";font-size:.78rem;background:var(--y);color:var(--ink);padding:4px 9px;letter-spacing:.06em}
 /* intro video section */
 .vsec{background:var(--ink);color:#fff;padding:90px 0}
 .vsec .sec-head{margin-bottom:36px}
@@ -480,6 +513,7 @@ body.intro-open{overflow:hidden}
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-phone-out" viewBox="0 0 24 24"><polyline points="23 7 23 1 17 1"/><line x1="16" y1="8" x2="23" y2="1"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-phone-miss" viewBox="0 0 24 24"><line x1="23" y1="1" x2="17" y2="7"/><line x1="17" y1="1" x2="23" y2="7"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
@@ -519,6 +553,7 @@ body.intro-open{overflow:hidden}
       <a href="#video">Video</a>
       <a href="#problema">Problema</a>
       <a href="#como">Cómo funciona</a>
+      <a href="#despliegue">Box y Cloud</a>
       <a href="#funciones">Funciones</a>
       <a href="#voz">Voz con Allo</a>
       <a href="#ia">IA y MCP</a>
@@ -659,7 +694,7 @@ body.intro-open{overflow:hidden}
         <div class="disp num">B</div>
         <div class="label" style="color:var(--b)">Conector Computer Use</div>
         <h3>Cuando no hay API, un agente opera el DMS</h3>
-        <p>La mayoría de los DMS en México no tiene API abierta. Un agente de IA entra con un usuario dedicado y usa el sistema como un asesor: ve la pantalla, navega menús, descarga reportes y captura citas.</p>
+        <p>La mayoría de los DMS en México no tiene API abierta. Un agente de IA entra con usuario y contraseña, aprende con el manual de uso del DMS y lo opera como un asesor: ve la pantalla, navega menús, descarga reportes y captura citas, pruebas de manejo, órdenes y reservas. Corre en un Rosetta Box dentro del dealer o en Rosetta Cloud.</p>
         <ol><li>El dueño del DMS crea un usuario con los permisos que decida.</li><li>El agente corre en un escritorio virtual aislado y graba cada sesión.</li><li>Sigue un playbook del DMS: qué pantallas abrir, qué reportes bajar y cómo leerlos.</li><li>Si la pantalla cambia, se adapta por visión y el playbook se actualiza.</li></ol>
         <div class="when"><b>Ideal para:</b> DMS de escritorio, terminales legadas, Citrix/RDP y desarrollos propios.</div>
       </div>
@@ -726,11 +761,95 @@ body.intro-open{overflow:hidden}
   </div>
 </section>
 
+<!-- ROSETTA BOX / CLOUD -->
+<section id="despliegue" style="background:var(--mist2);border-top:1.5px solid var(--ink)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="label" style="color:var(--b)">03 · Rosetta Box y Rosetta Cloud</div>
+      <h2>Un agente que opera el DMS por ti. En una caja o en la nube.</h2>
+      <p>El agente de RosettaDMS entra al DMS con un usuario y contraseña, aprende a usarlo con el manual de uso de cada empresa y, con computer use, no solo descarga datos: también captura citas, pruebas de manejo, órdenes de trabajo, órdenes de servicio y reservas dentro del DMS. Es bidireccional, y se instala de dos formas.</p>
+    </div>
+    <div class="dep">
+      <div class="dcard dc-y reveal">
+        <span class="tagx">ON-PREMISE</span>
+        <div class="label" style="color:var(--b)">Rosetta Box</div>
+        <h3>Un mini appliance dentro del dealer</h3>
+        <svg class="art" viewBox="0 0 420 150" aria-hidden="true">
+          <rect x="60" y="34" width="250" height="86" rx="12" fill="#141414"/>
+          <rect x="60" y="34" width="250" height="18" rx="9" fill="#2b2b2b"/>
+          <g stroke="#3a3a3a" stroke-width="3"><line x1="200" y1="70" x2="290" y2="70"/><line x1="200" y1="82" x2="290" y2="82"/><line x1="200" y1="94" x2="290" y2="94"/><line x1="200" y1="106" x2="290" y2="106"/></g>
+          <text x="80" y="82" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#f3fb09">ROSETTA</text>
+          <text x="80" y="102" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#fff">BOX</text>
+          <circle cx="170" cy="76" r="5" fill="#f3fb09"/><circle cx="170" cy="96" r="5" fill="#003ffe"/>
+          <rect x="300" y="66" width="22" height="18" fill="#003ffe"/>
+          <path d="M322 75 C360 75 360 40 400 40" stroke="#141414" stroke-width="4" fill="none"/>
+          <rect x="384" y="28" width="34" height="24" fill="#fff" stroke="#141414" stroke-width="2"/>
+          <text x="388" y="44" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#141414">LAN</text>
+          <rect x="72" y="120" width="226" height="8" fill="#141414" opacity=".25"/>
+        </svg>
+        <p>Una computadora pequeña tipo Raspberry Pi o mini PC que se conecta a la red del dealer. Opera el DMS desde adentro, igual que una PC más de la agencia.</p>
+        <ul>
+          <li>Ideal para DMS de escritorio, terminales y sistemas que solo funcionan en la red local.</li>
+          <li>Se conecta con el usuario y contraseña que el dealer asigna al agente.</li>
+          <li>Solo hace conexiones salientes cifradas: no hay que abrir puertos en la red del dealer.</li>
+          <li>Se instala en minutos: se conecta a la corriente y a la red, y ya.</li>
+        </ul>
+      </div>
+      <div class="dcard dc-b reveal">
+        <span class="tagx">100% CLOUD</span>
+        <div class="label" style="color:var(--y)">Rosetta Cloud</div>
+        <h3>Totalmente autónomo, sin hardware</h3>
+        <svg class="art" viewBox="0 0 420 150" aria-hidden="true">
+          <path d="M110 120 H300 A38 38 0 0 0 296 45 A56 56 0 0 0 190 34 A44 44 0 0 0 120 62 A30 30 0 0 0 110 120 Z" fill="none" stroke="#fff" stroke-width="3"/>
+          <rect x="150" y="70" width="70" height="40" fill="#fff"/><rect x="150" y="70" width="70" height="8" fill="#f3fb09"/>
+          <rect x="232" y="70" width="70" height="40" fill="#fff"/><rect x="232" y="70" width="70" height="8" fill="#f3fb09"/>
+          <g fill="#003ffe"><rect x="158" y="86" width="40" height="4"/><rect x="158" y="96" width="30" height="4"/><rect x="240" y="86" width="44" height="4"/><rect x="240" y="96" width="26" height="4"/></g>
+          <text x="150" y="140" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#f3fb09">ESCRITORIOS VIRTUALES AISLADOS</text>
+        </svg>
+        <p>Los agentes corren en escritorios virtuales aislados en la nube, 24/7, sin nada que instalar en el dealer.</p>
+        <ul>
+          <li>Ideal para DMS web, Citrix, RDP o cualquier DMS con acceso remoto.</li>
+          <li>Escala sola: un agente por dealer o varios en paralelo en horas pico.</li>
+          <li>Cada sesión queda grabada y auditada.</li>
+          <li>Si el DMS tiene API, se combina con el conector API (modo híbrido).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subh reveal"><h3>Aprende a usar el DMS con el manual de cada empresa</h3><p>Cada dealer usa su DMS a su manera. Por eso el agente no adivina: aprende del manual y de los procesos de esa empresa.</p></div>
+    <div class="steps4 reveal" style="margin-top:0">
+      <div class="st"><span class="t">PASO 01</span><h4>Usuario y contraseña</h4><p>El dealer crea un usuario para el agente con los permisos que decida.</p></div>
+      <div class="st"><span class="t">PASO 02</span><h4>Cargamos el manual</h4><p>Subimos el manual de uso del DMS de esa empresa y sus procesos internos: cómo se agenda, cómo se abre una orden, qué campos son obligatorios.</p></div>
+      <div class="st"><span class="t">PASO 03</span><h4>Práctica supervisada</h4><p>El agente recorre las pantallas en modo lectura, arma el playbook de cada acción y una persona lo valida.</p></div>
+      <div class="st"><span class="t">PASO 04</span><h4>Lee y escribe</h4><p>Ya en operación, consulta y captura en el DMS con reglas, límites y registro de cada acción.</p></div>
+    </div>
+
+    <div class="subh reveal"><h3>No solo descarga datos: también los captura en el DMS</h3><p>Lo que un asesor hace en el DMS, el agente lo puede hacer: consultar y registrar.</p></div>
+    <div class="acts reveal">
+      <div class="act"><div class="rw"><span class="r">LEE</span><span class="w">ESCRIBE</span></div><h4>Citas de servicio</h4><p>Consulta la agenda real del taller y registra la cita con folio.</p></div>
+      <div class="act"><div class="rw"><span class="r">LEE</span><span class="w">ESCRIBE</span></div><h4>Pruebas de manejo</h4><p>Agenda la unidad, el horario y el asesor de ventas.</p></div>
+      <div class="act"><div class="rw"><span class="r">LEE</span><span class="w">ESCRIBE</span></div><h4>Órdenes de trabajo</h4><p>Abre la orden con VIN, síntoma y trabajos solicitados.</p></div>
+      <div class="act"><div class="rw"><span class="r">LEE</span><span class="w">ESCRIBE</span></div><h4>Órdenes de servicio</h4><p>Consulta el estatus y registra avances o trabajos adicionales aprobados.</p></div>
+      <div class="act"><div class="rw"><span class="r">LEE</span><span class="w">ESCRIBE</span></div><h4>Reservas</h4><p>Aparta unidades del inventario y partes para una cita.</p></div>
+      <div class="act"><div class="rw"><span class="r">LEE</span><span class="w">ESCRIBE</span></div><h4>Prospectos y seguimiento</h4><p>Registra leads y su seguimiento en el CRM del DMS.</p></div>
+    </div>
+
+    <div class="subh reveal"><h3>Una capa segura de MCP y API para conectar agentes</h3><p>Todo lo anterior queda expuesto como herramientas MCP y una API segura. Cualquier agente se conecta una vez y trabaja con todos los dealers, sin saber qué DMS usa cada uno.</p></div>
+    <div class="agents reveal">
+      <div class="ag"><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><h4>Agentes de WhatsApp</h4><p>Agendan servicio y pruebas de manejo, y dan el estatus del auto en la conversación.</p></div>
+      <div class="ag"><div class="ic"><svg class="ico"><use href="#i-phone"/></svg></div><h4>Agentes de telefonía</h4><p>Contestan y llaman (por ejemplo con Allo) con la agenda y las órdenes reales del DMS.</p></div>
+      <div class="ag"><div class="ic"><svg class="ico"><use href="#i-users"/></svg></div><h4>Agentes de soporte</h4><p>Resuelven dudas de garantías, recalls y estatus con el historial completo del VIN.</p></div>
+      <div class="ag"><div class="ic"><svg class="ico"><use href="#i-tag"/></svg></div><h4>Agentes de ventas</h4><p>Dan seguimiento a prospectos, apartan unidades y agendan pruebas de manejo.</p></div>
+    </div>
+    <div class="mcpbar reveal"><b>MCP + API</b><span>Autenticación por agente, permisos por acción, límites de escritura y registro de auditoría de cada llamada. Totalmente automatizado, con una persona en el ciclo cuando la regla lo pide.</span></div>
+  </div>
+</section>
+
 <!-- FUNCIONES -->
 <section id="funciones" style="background:var(--mist2);border-top:1.5px solid var(--ink)">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--b)">03 · Funciones</div>
+      <div class="label" style="color:var(--b)">04 · Funciones</div>
       <h2>Lo que la marca necesita saber y lo que el cliente necesita resolver</h2>
       <p>Bidireccional: lleva la información del dealer a la marca, y las acciones de la marca y del cliente hasta el DMS.</p>
     </div>
@@ -758,7 +877,7 @@ body.intro-open{overflow:hidden}
 <section id="voz" class="voice grid-bg">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--y)">04 · Capa de voz y mensajería</div>
+      <div class="label" style="color:var(--y)">05 · Capa de voz y mensajería</div>
       <div class="partner" style="margin-top:22px">
         <span class="pchip"><img src="logo-full.webp" alt="RosettaDMS" width="88" height="36"></span>
         <span class="x">+</span>
@@ -825,7 +944,7 @@ body.intro-open{overflow:hidden}
 <section id="ia" class="ai">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--b)">05 · IA, MCP y automatización</div>
+      <div class="label" style="color:var(--b)">06 · IA, MCP y automatización</div>
       <h2>Hecho para que agentes de IA trabajen con toda tu red</h2>
       <p>RosettaDMS expone la red completa como herramientas MCP (Model Context Protocol). Tu bot de WhatsApp, tu call center con IA, la recepcionista de Allo o un asistente interno pueden consultar y actuar en cualquier dealer sin saber qué DMS usa.</p>
     </div>
@@ -840,6 +959,9 @@ body.intro-open{overflow:hidden}
           <div class="tool"><svg class="ico"><use href="#i-box"/></svg><div><code>existencia_parte</code><span>Existencia por número de parte en el dealer y en dealers cercanos.</span></div></div>
           <div class="tool"><svg class="ico"><use href="#i-tag"/></svg><div><code>inventario_unidades</code><span>Unidades en piso por modelo, versión y color, con opción de apartar.</span></div></div>
           <div class="tool"><svg class="ico"><use href="#i-doc"/></svg><div><code>historial_vin</code><span>Servicios, fallas, llamadas y campañas pendientes del vehículo.</span></div></div>
+          <div class="tool"><svg class="ico"><use href="#i-car"/></svg><div><code>agendar_prueba_manejo</code><span>Registra la prueba de manejo en el DMS con unidad, horario y asesor.</span></div></div>
+          <div class="tool"><svg class="ico"><use href="#i-tool"/></svg><div><code>crear_orden_trabajo</code><span>Abre la orden de trabajo o de servicio con VIN, síntoma y trabajos.</span></div></div>
+          <div class="tool"><svg class="ico"><use href="#i-box"/></svg><div><code>crear_reserva</code><span>Aparta una unidad del inventario o partes para una cita.</span></div></div>
         </div>
       </div>
       <div style="display:grid;gap:16px;min-width:0">
@@ -873,7 +995,7 @@ body.intro-open{overflow:hidden}
 <section id="quejas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--b)">06 · De la queja a la solución</div>
+      <div class="label" style="color:var(--b)">07 · De la queja a la solución</div>
       <h2>Las quejas más comunes en agencias y cómo las resolvemos</h2>
       <p>Casi todas tienen el mismo origen: la información existe en el DMS, pero no llega a tiempo a quien la necesita.</p>
     </div>
@@ -899,7 +1021,7 @@ body.intro-open{overflow:hidden}
 <section id="demo" class="demo">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--b)">07 · Demo</div>
+      <div class="label" style="color:var(--b)">08 · Demo</div>
       <h2>La consola del concentrador, en vivo</h2>
       <p>Diez dealers ficticios con cuatro tipos de DMS, conectados por API, computer use o en modo híbrido, y con la recepcionista de voz activa. Filtra por región o conector y haz clic en un dealer para ver su detalle.</p>
     </div>
@@ -934,7 +1056,7 @@ body.intro-open{overflow:hidden}
 <section id="valor">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--b)">08 · Ganar · ganar · ganar</div>
+      <div class="label" style="color:var(--b)">09 · Ganar · ganar · ganar</div>
       <h2>Una solución que conviene a los tres lados</h2>
     </div>
     <div class="vtrio">
@@ -949,7 +1071,7 @@ body.intro-open{overflow:hidden}
 <section id="seguridad" class="sec">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--y)">09 · Seguridad y gobierno</div>
+      <div class="label" style="color:var(--y)">10 · Seguridad y gobierno</div>
       <h2>El dealer mantiene el control. Siempre.</h2>
       <p>Mínimo privilegio y trazabilidad total. Cada acción de un agente, de la API o de la capa de voz queda registrada y es auditable.</p>
     </div>
@@ -970,7 +1092,7 @@ body.intro-open{overflow:hidden}
 <section id="planes">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label" style="color:var(--b)">10 · Modelo SaaS para marcas</div>
+      <div class="label" style="color:var(--b)">11 · Modelo SaaS para marcas</div>
       <h2>Empieza con un piloto y escala a toda la red</h2>
       <p>El dealer nunca paga RosettaDMS. La marca contrata por dealer conectado.</p>
     </div>
@@ -985,9 +1107,11 @@ body.intro-open{overflow:hidden}
 <!-- FAQ -->
 <section id="faq" style="padding-top:20px">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="label" style="color:var(--b)">11 · Preguntas frecuentes</div><h2>Lo que nos preguntan marcas y dealers</h2></div>
+    <div class="sec-head reveal"><div class="label" style="color:var(--b)">12 · Preguntas frecuentes</div><h2>Lo que nos preguntan marcas y dealers</h2></div>
     <div class="faq">
       <details><summary>¿Cuándo usan API y cuándo computer use?</summary><p>Si el DMS ofrece API o exportación automatizada, la usamos porque es más rápida y estable. Si no existe o no cubre todo, el agente de computer use opera la interfaz. Muchos dealers terminan en modo híbrido.</p></details>
+      <details><summary>¿Qué es el Rosetta Box y cuándo conviene sobre Rosetta Cloud?</summary><p>El Rosetta Box es una computadora pequeña, tipo Raspberry Pi o mini PC, que se conecta a la red del dealer y opera el DMS desde adentro. Conviene cuando el DMS solo funciona en la red local, en escritorio o en terminal. Rosetta Cloud es la versión totalmente autónoma en la nube, sin hardware, para DMS web o con acceso remoto. Las dos hacen lo mismo: leen y escriben en el DMS y lo exponen por MCP y API.</p></details>
+      <details><summary>¿El agente solo consulta o también captura en el DMS?</summary><p>Las dos cosas. Además de descargar reportes, captura citas, pruebas de manejo, órdenes de trabajo, órdenes de servicio, reservas y prospectos, siguiendo el manual de uso del DMS de cada empresa. Cada escritura tiene reglas, límites y registro de auditoría.</p></details>
       <details><summary>¿Necesito que mi proveedor de DMS haga algo?</summary><p>Con computer use, no: el agente usa el DMS con un usuario normal. Con API, solo hacen falta las credenciales. Recomendamos que el dealer revise las condiciones de su licencia respecto a usuarios adicionales o automatizados.</p></details>
       <details><summary>¿Qué hace Allo y cuánto cuesta?</summary><p>Allo es un proveedor independiente de telefonía con agentes de IA: contesta llamadas, envía SMS ante llamadas perdidas, hace llamadas salientes y resume cada conversación. RosettaDMS le da el contexto del DMS para que resuelva en la llamada. La licencia de Allo se contrata por separado y la puede patrocinar la marca para su red.</p></details>
       <details><summary>¿El dealer puede conservar su número de teléfono?</summary><p>Sí. Allo permite portar el número actual, así los clientes siguen llamando al mismo número de siempre.</p></details>
@@ -1002,7 +1126,7 @@ body.intro-open{overflow:hidden}
   <div class="disp giant" aria-hidden="true">Piloto</div>
   <div class="wrap cta-grid">
     <div>
-      <div class="label">12 · Piloto en 30 días</div>
+      <div class="label">13 · Piloto en 30 días</div>
       <h2>Pilotea RosettaDMS con 4 dealers y 4 DMS distintos</h2>
       <p>Te mostramos el primer dealer conectado en la primera semana, la consola completa al final del mes y, si quieres, la recepcionista de voz atendiendo llamadas reales.</p>
       <div class="cks"><span><svg class="ico"><use href="#i-check"/></svg>Sin costo de RosettaDMS para los dealers</span><span><svg class="ico"><use href="#i-check"/></svg>Sin modificar sus DMS</span><span><svg class="ico"><use href="#i-check"/></svg>Datos en tu data lake</span></div>
