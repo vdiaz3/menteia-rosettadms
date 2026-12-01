@@ -217,7 +217,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .ln{opacity:0;transform:translateY(6px);animation:in .35s forwards}
 @keyframes in{to{opacity:1;transform:none}}
 .ln .sp{font-family:"JetBrains Mono";font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
-.ln.ai .sp{color:var(--y)}.ln.cu .sp{color:#9db6ff}
+.ln.bot .sp{color:var(--y)}.ln.cu .sp{color:#9db6ff}
 .ln .tool{display:inline-block;margin-top:6px;font-family:"JetBrains Mono";font-size:.72rem;background:rgba(243,251,9,.12);border:1px solid rgba(243,251,9,.45);color:var(--y);padding:3px 8px}
 .ready{background:#fff;color:var(--ink);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
 .ready h4{font-size:1.4rem;margin-bottom:6px}
@@ -1187,18 +1187,18 @@ document.querySelectorAll(".frame[data-yt]").forEach(fr=>fr.addEventListener("cl
   const box = document.getElementById("callLines");
   const L = [
     ["cu","Cliente","Hola, quiero agendar el servicio de 20 mil de mi pickup."],
-    ["ai","Recepcionista IA","Claro. Veo que llama desde el número registrado de Juan Pérez, VIN terminación 4821. Permítame revisar la agenda del taller.","buscar_disponibilidad · MTY-02"],
-    ["ai","Recepcionista IA","Tengo mañana a las 8:30 o a las 11:00. El kit de filtros está en existencia. ¿Cuál le acomoda?"],
+    ["bot","Recepcionista IA","Claro. Veo que llama desde el número registrado de Juan Pérez, VIN terminación 4821. Permítame revisar la agenda del taller.","buscar_disponibilidad · MTY-02"],
+    ["bot","Recepcionista IA","Tengo mañana a las 8:30 o a las 11:00. El kit de filtros está en existencia. ¿Cuál le acomoda?"],
     ["cu","Cliente","A las 8:30. ¿Y cuánto me va a salir?"],
-    ["ai","Recepcionista IA","El paquete de 20 mil km es de $3,450. Le confirmo la cita para mañana a las 8:30 y le aparto las piezas. Le llega un SMS con el folio.","agendar_cita · folio CT-55821 · capturada en DMS"],
-    ["ai","Resumen","Cita de servicio 20k agendada. Cliente sensible al precio; ofrecer paquete de frenos en recepción.","resumen · historial VIN"],
+    ["bot","Recepcionista IA","El paquete de 20 mil km es de $3,450. Le confirmo la cita para mañana a las 8:30 y le aparto las piezas. Le llega un SMS con el folio.","agendar_cita · folio CT-55821 · capturada en DMS"],
+    ["bot","Resumen","Cita de servicio 20k agendada. Cliente sensible al precio; ofrecer paquete de frenos en recepción.","resumen · historial VIN"],
   ];
   let i=0;
   function next(){
     if(i>=L.length){ setTimeout(()=>{ box.innerHTML=""; i=0; next(); },5000); return; }
     const [c,sp,t,tool]=L[i++]; const d=document.createElement("div"); d.className="ln "+c;
     d.innerHTML=`<span class="sp">${sp}</span>${t}${tool?`<br><span class="tool">${tool}</span>`:""}`; box.appendChild(d);
-    setTimeout(next, c==="ai"?2600:1700);
+    setTimeout(next, c==="bot"?2600:1700);
   }
   next();
 })();
