@@ -492,6 +492,8 @@ body.intro-open{overflow:hidden}
 .vframe video{display:block;width:100%;height:100%;object-fit:cover}
 .vmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-family:"JetBrains Mono";font-size:.72rem;letter-spacing:.06em;color:#8a8a8a}
 .vmeta a{color:var(--y)}
+.vmeta.lt{color:var(--muted)}.vmeta.lt a{color:var(--b);font-weight:700}
+.boxvid{margin-top:16px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.ln{opacity:1;transform:none}}
@@ -814,6 +816,16 @@ body.intro-open{overflow:hidden}
           <li>Si el DMS tiene API, se combina con el conector API (modo híbrido).</li>
         </ul>
       </div>
+    </div>
+
+    <div class="boxvid reveal">
+      <div class="subh" style="margin-top:56px"><h3>Míralo en acción: el Rosetta Box conectado a WhatsApp</h3><p>El cliente escribe por WhatsApp y el Box agenda la cita, registra la prueba de manejo y consulta la orden directamente en el DMS.</p></div>
+      <div class="vframe">
+        <video controls playsinline preload="metadata" poster="https://cdn.jsdelivr.net/gh/vdiaz3/menteia-rosettadms@main/media/rosetta-box-poster.jpg" aria-label="Video: Rosetta Box conectado a WhatsApp (35 segundos)">
+          <source src="https://cdn.jsdelivr.net/gh/vdiaz3/menteia-rosettadms@main/media/rosetta-box-whatsapp.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="vmeta lt"><span>VIDEO · 35 S · ROSETTA BOX + WHATSAPP</span><a href="https://cdn.jsdelivr.net/gh/vdiaz3/menteia-rosettadms@main/media/rosetta-box-whatsapp.mp4" target="_blank" rel="noopener">Abrir o descargar el video</a></div>
     </div>
 
     <div class="subh reveal"><h3>Aprende a usar el DMS con el manual de cada empresa</h3><p>Cada dealer usa su DMS a su manera. Por eso el agente no adivina: aprende del manual y de los procesos de esa empresa.</p></div>
